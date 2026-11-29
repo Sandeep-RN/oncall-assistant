@@ -181,10 +181,15 @@ How to quote these honestly:
   nearly all traffic in those 7 days was the in-cluster probe.
 - **Image size is not quoted.** Leave it out of the brief and everything
   written from it.
-- **Trivy scans the amd64 build.** CI scans a local amd64 image before anything
-  is pushed, then builds and pushes amd64 and arm64 (`.github/workflows/ci.yml`).
-  The arm64 image the node runs is not scanned itself. Never write "an arm64
-  image scanned by Trivy".
+- **Trivy scans both platforms before the push**
+  ([demo #293](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/293)).
+  CI builds the amd64 and arm64 images locally and scans each one (HIGH and
+  CRITICAL with a fix) before anything is pushed; on `main` a further step fails
+  the job, so no tag bump, if the pushed platforms or layer digests differ from
+  the scanned ones (`.github/workflows/ci.yml`). Quote it as how the pipeline
+  works. Images built before this change had only their amd64 build scanned, so
+  say the running arm64 image was scanned only if you can point to the passing
+  `main` run that built it. The container smoke test still runs amd64 only.
 - **The model is gpt-oss-120b on Groq's free tier** in the cluster. Do not
   name any other provider or model for the live site.
 - **There is no SLO, dashboard or alert yet.** The 99% availability and 8 s
@@ -335,7 +340,7 @@ and SLOs are the next milestone.
                        nightly index CronJob ----+---- public docs of the
                                                        three platform repos
 
-  merge --> GitHub Actions (test, Trivy on amd64, build amd64 + arm64) --> GHCR
+  merge --> GitHub Actions (test, build + Trivy on amd64 and arm64) --> GHCR
                  |
                  +--> tag-bump PR in the gitops repo --> ArgoCD --> the node
 ```
