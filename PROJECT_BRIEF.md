@@ -2,19 +2,19 @@
 
 The single source of facts about this project for anything written about it
 somewhere else: a resume, a portfolio page, a profile, a post, an interview
-answer. **Last verified: 2026-11-26** (milestone M1 closed on 2026-11-23).
+answer. **Last verified: 2026-11-29** for the items listed below (milestone M1
+closed on 2026-11-23); everything else keeps its date.
 
-On 2026-11-26 these were re-checked: merged pull requests, issues and
-milestones (`gh`), the latest CI run on `main`, the code and the manifests in
-the gitops repo, the corpus counts and the retrieval eval (re-run, see
-"Results"), the comments on demo #196, and the public site (GET only).
-**Not re-checked**, so they keep their original date: the live smoke check, the
-per-answer tokens and times, the x86 and node memory measurements, the quota,
-priority and QoS checks, the token revoke drill, the database permission checks,
-the cost, Groq's limits and data terms, anything inside the cluster (including
-the live index and its nightly runs), and `POST /ask` (not called: it spends the
-provider's budget). The "Problems found and fixed" rows were not re-read issue
-by issue.
+Checked on 2026-11-29: the 7-day results posted on demo #196, merged pull
+requests, M2's issues, the latest CI run on `main`, and the public site's status
+codes (GET only). The retrieval figures for the same-document rule were measured
+on 2026-11-28 ([PR #76](https://github.com/Sandeep-RN/oncall-assistant/pull/76),
+ADR 0004) and not re-run. **Not re-checked:** the corpus counts, the plain top-5
+eval on the latest docs, the per-answer tokens and times, the x86 and first-run
+node memory figures, the quota dry run, the token revoke drill, the database
+permission checks, the cost, Groq's data terms, the live index, and `POST /ask`
+(not called: it spends the provider's budget). The "Problems found and fixed"
+rows were not re-read issue by issue.
 
 ## How to use this file
 
@@ -47,7 +47,7 @@ know", running for free on that platform's own Kubernetes node.
 pgvector, a local ONNX embedding model) that answers on-call questions from
 the docs of a Kubernetes platform. Every answer cites its source
 passage, or the assistant says "I don't know". It is delivered through the
-platform's GitOps repo and designed to run inside a hard 1 GiB memory cap.
+platform's GitOps repo and runs inside a hard 1 GiB memory cap.
 
 **150 words.** A personal project, set up as a mock customer engagement: the
 "customer" is the platform team of my own Kubernetes project, and its
@@ -59,7 +59,7 @@ writes the answer, and the app turns any answer without a valid citation into
 a refusal. The assistant ships the way the platform's own service does: a
 Trivy-gated multi-arch image (the node is arm64) pushed to GHCR, and a tag-bump
 pull request that ArgoCD deploys. It shares one free node with a live site,
-designed to stay inside a 1 GiB cap, and has a daily token budget, saved answers
+inside a 1 GiB cap, and has a daily token budget, saved answers
 for when the free tier runs out, and a read-only database role.
 
 ## Status
@@ -68,14 +68,11 @@ Live at <https://ask.sandeeprn.in> since 2026-11-22
 ([demo #195](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/195)).
 Milestone **M1 MVP closed on 2026-11-23** (12 issues closed, 0 open; its
 target date was 2026-12-09). M2 "Evals and SLOs" is open (target 2026-12-23):
-on 2026-11-26 it had 4 closed issues (the corpus pin and docs work:
-[#50](https://github.com/Sandeep-RN/oncall-assistant/issues/50), #55, #57, #62)
-and, of M2's own work, 1 open:
+on 2026-11-29 it had 7 closed issues and 1 open,
 [#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) (grow the eval
-set). A base-image security fix,
-[#71](https://github.com/Sandeep-RN/oncall-assistant/issues/71), was also filed
-there later that day and is not M2 work. Closed issues there do not mean an M2
-result exists.
+set). The closed ones include docs, corpus, security and one retrieval fix
+([#74](https://github.com/Sandeep-RN/oncall-assistant/issues/74)). Closed issues
+there do not mean an M2 result exists.
 [M3 Agent](https://github.com/Sandeep-RN/oncall-assistant/milestone/3) (target
 2027-01-06, no issues yet) and
 [M4 Reliability and handover](https://github.com/Sandeep-RN/oncall-assistant/milestone/4)
@@ -97,13 +94,13 @@ zone effect of how it was set. Quote the target date and say "target".
 | Kind | Personal project, set up as a mock customer engagement (the author role-plays the customer). One person: design, decisions, build, operation |
 | Period | From 2026-11-21 (first commit); M1 done 2026-11-23 |
 | Repo (public) | <https://github.com/Sandeep-RN/oncall-assistant>; its manifests are in the platform's [gitops repo](https://github.com/Sandeep-RN/oci-k8s-gitops-demo-gitops) (`apps/oncall-assistant`) |
-| Live URL | <https://ask.sandeeprn.in> (a one-file question page at `/`, `POST /ask`, `GET /saved`, `/healthz`; the framework's `/docs` is off, [#47](https://github.com/Sandeep-RN/oncall-assistant/issues/47)). Checked 2026-11-26: `/`, `/saved` and `/healthz` answered 200; `/docs`, `/redoc` and `/openapi.json` 404; the served page was identical to `app/static/index.html` on `main`, and `/saved` returned the repo's five answers |
+| Live URL | <https://ask.sandeeprn.in> (a one-file question page at `/`, `POST /ask`, `GET /saved`, `/healthz`; the framework's `/docs` is off, [#47](https://github.com/Sandeep-RN/oncall-assistant/issues/47)). Checked 2026-11-29: `/`, `/saved` and `/healthz` answered 200; `/docs`, `/redoc` and `/openapi.json` 404. On 2026-11-26 the served page was identical to `app/static/index.html` on `main`, and `/saved` returned the repo's five answers |
 | On the page (since 2026-11-23) | Header links to the platform site <https://demo.sandeeprn.in> and to this repo; a "Built with" row of 8 text badges (FastAPI + Python, ONNX Runtime embeddings, Postgres + pgvector, Groq, k3s on OCI, Argo CD, Traefik, Sealed Secrets), each a link to an ADR, a source file or this brief; and a line naming the 1 GiB / 1 CPU cap with a link to ADR 0025 ([PR #67](https://github.com/Sandeep-RN/oncall-assistant/pull/67), [PR #69](https://github.com/Sandeep-RN/oncall-assistant/pull/69)). The platform's home page links back to the assistant (checked 2026-11-26) |
 | What it answers from | The Markdown docs of the three platform repos. **Pinned corpus** (the eval and the saved answers, `corpus-lock.json`): 50 documents, 297 passages ([PR #51](https://github.com/Sandeep-RN/oncall-assistant/pull/51); rebuilt 2026-11-26, same counts). **The live index is not pinned:** a nightly run follows each repo's head ([ADR 0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md), point 2). Built from the heads on 2026-11-26 (demo 3bafb88, app cdb2cba, gitops 7a6a99d) the corpus had 53 documents and 316 passages; this was computed off the cluster with the repo's corpus code, not read from the live index |
 | Model | gpt-oss-120b. In the cluster through **Groq's free tier**; development and evals use a separate key (KodeKey) that never reaches the cluster ([ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md), [CLAUDE.md](CLAUDE.md)). CI calls no model today: the workflows use no provider key (checked 2026-11-26) |
 | Embeddings | `BAAI/bge-small-en-v1.5`, fp32 ONNX, 384 dimensions, run locally; no embedding API ([ADR 0001](docs/adr/0001-local-onnx-embeddings-on-python-314.md)) |
-| Hosting | A second tenant on the platform's single k3s node, inside a ResourceQuota of 1 GiB of memory limits and 1 CPU ([platform ADR 0025](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/blob/main/docs/adr/0025-second-application-on-the-node-inside-a-hard-cap.md)). Designed; its verification issue, [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196), is still open |
-| Size of the work | On 2026-11-26: 28 merged pull requests in this repo, 1 of them from Dependabot (`gh pr list --state merged`), 3 app ADRs, 266 tests passing against a real Postgres with none skipped ([CI run on `main` at d4a2bd9](https://github.com/Sandeep-RN/oncall-assistant/actions/runs/45233167820), 2026-11-23) |
+| Hosting | A second tenant on the platform's single k3s node, inside a ResourceQuota of 1 GiB of memory limits and 1 CPU ([platform ADR 0025](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/blob/main/docs/adr/0025-second-application-on-the-node-inside-a-hard-cap.md)). Checked on the live node on 2026-11-22 and 2026-11-29 ([demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7259413198), closed) |
+| Size of the work | On 2026-11-29: 32 merged pull requests in this repo, 1 of them from Dependabot (`gh pr list --state merged`), 4 app ADRs, 279 tests passing ([CI run on `main` at 77d674e](https://github.com/Sandeep-RN/oncall-assistant/actions/runs/46135801754), 2026-11-28) |
 | Cost | No infrastructure cost: it runs on the platform's existing free node and Groq's free tier (README, customer brief "Costs nothing to run"). Stated 2026-11-23; no bill was checked since |
 | Built with | An AI coding assistant, Claude Code. See "How it was built" |
 
@@ -124,14 +121,18 @@ Every row has a source.
 
 | What was tested | Result | Source |
 |---|---|---|
-| Retrieval on the fixed question set, **pinned corpus** | 25 of 28 answerable questions (89%) had the right passage in the top 5; target 90%. Same score and same three misses after the corpus pin moved. Re-run 2026-11-26: 25 of 28, same misses (A01, A05, A08) | [PR #13](https://github.com/Sandeep-RN/oncall-assistant/pull/13), [PR #51](https://github.com/Sandeep-RN/oncall-assistant/pull/51), re-run below |
-| The same set on the docs at each repo's head, 2026-11-26 | 24 of 28 (86%): one more miss (A06, whose expected document is the platform's `PROJECT_BRIEF.md`; why it now misses was not looked into). One run, off the cluster. The live index follows the heads, so this is the nearer figure for what the live site read on that date; quote it only with the date and the same limits as the 89% | re-run below |
+| Plain top-5 retrieval on the fixed question set, **pinned corpus** | 25 of 28 answerable questions (89%) had the right passage in the top 5; target 90%. Same score and same three misses after the corpus pin moved. Re-run 2026-11-26: 25 of 28, same misses (A01, A05, A08) | [PR #13](https://github.com/Sandeep-RN/oncall-assistant/pull/13), [PR #51](https://github.com/Sandeep-RN/oncall-assistant/pull/51), re-run below |
+| What the model is given since 2026-11-28 (top 5, plus up to 3 more sections of a document that holds at least 4 of those 5), same set | **Pinned corpus:** the right passage was among those given for 26 of 28 answerable questions, against 25 with the plain top 5; the gain is A01 (rank 7) and no question was lost. The rule fires on 7 of the 28. On the docs at each repo's head, off the cluster: 25 of 28 against 24. Average prompt about 5% longer. The rule was designed after seeing A01 | [PR #76](https://github.com/Sandeep-RN/oncall-assistant/pull/76), [ADR 0004](docs/adr/0004-same-document-expansion-of-retrieved-passages.md) |
+| Plain top 5 on the docs at each repo's head, 2026-11-26 | 24 of 28 (86%): one more miss (A06, whose expected document is the platform's `PROJECT_BRIEF.md`; why it now misses was not looked into). One run, off the cluster. The live index follows the heads, so this is the nearer figure for what the live site read on that date; quote it only with the date and the same limits as the 89% | re-run below |
 | Can a similarity score decide "I don't know"? | No: best-passage scores were 0.62 to 0.85 for answerable questions and 0.62 to 0.78 for unanswerable ones; the ranges overlap (same ranges in both runs of 2026-11-26) | [ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md), [PR #13](https://github.com/Sandeep-RN/oncall-assistant/pull/13), re-run below |
 | Live smoke check of cited answers | Both providers, 5 eval questions: 3 answered with the expected document cited, 2 refused (10 of 10). Five questions are a smoke check, not a result | [PR #16](https://github.com/Sandeep-RN/oncall-assistant/pull/16) |
-| Cost of one answer | 2.0 to 2.5K prompt tokens and 25 to 240 completion tokens, so about 3 live answers a minute on Groq's 8K-tokens-a-minute free tier; generation 0.5 to 1.3 s, retrieval 0.1 to 0.2 s (5 questions) | [ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md) |
+| Cost of one answer | 2.0 to 2.5K prompt tokens and 25 to 240 completion tokens; generation 0.5 to 1.3 s, retrieval 0.1 to 0.2 s (5 questions, before the same-document rule). Groq's free tier allows 8K tokens a minute (read 2026-11-28): about 3 answers a minute, 2 when the rule adds passages | [ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md), [README](README.md) "Daily budget and demo tokens" |
 | Indexing memory, container test on x86 | Before the batching fix: OOM-killed at a 384Mi limit, 435 MiB peak without a limit. After (fixed lengths plus a token budget): 247 MiB. Full index of 285 passages, laptop Docker | [ADR 0001](docs/adr/0001-local-onnx-embeddings-on-python-314.md), [#19](https://github.com/Sandeep-RN/oncall-assistant/issues/19) |
 | Memory on the arm64 node, one run | First index run on the node (286 passages, 7 min 4 s): index Job working set 271 MiB of 384 MiB, app pod 247 MiB of 320 MiB (not the x86 test's 247 MiB, which is the index Job), Postgres 34 MiB of 256 MiB; no restarts, no OOM kills | [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7076495326) (comment of 2026-11-22) |
 | Hard cap on the live node, single checks | A pod that would take memory limits over the 1 GiB quota was refused on a server-side dry run (128Mi refused with 960Mi in use; 64Mi passed). All four pods run at priority -100 and QoS Burstable | [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7076495326) (comment of 2026-11-22, items 1 to 3) |
+| Memory over 7 days on the node (2026-11-22 07:30Z to 11-29 07:30Z) | Peak working set, 30 s samples: app 257.6 MiB of 320 MiB, index Job 306.4 MiB of 384 MiB, Postgres 46.3 MiB of 256 MiB; no restarts, no OOM kills. Whole node at peak: 4711 MiB of 11925 MiB | [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7259413198) |
+| The live site beside the assistant, same 7 days | No SLO burn-rate or probe alert; 20,160 probe samples with no failure; no redirect 5xx. Nearly all traffic was the in-cluster probe | [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7259413198) |
+| Edge errors during deploys, same 7 days | About 18 edge 503s, each within about a minute of an assistant pod roll (attributed by timing). No alert fired; the edge 5xx alert once stayed pending for about 9 of the 10 minutes it needs | [demo #196](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/196#issuecomment-7259413198) |
 | Delivery path | The first CI run that tried to push failed on a read-only token; its re-run opened the tag-bump pull request in the gitops repo, which auto-merged ([gitops #79](https://github.com/Sandeep-RN/oci-k8s-gitops-demo-gitops/pull/79)). ArgoCD deploys each bump | [#32](https://github.com/Sandeep-RN/oncall-assistant/issues/32), gitops #79 |
 | Demo token revoke | A token added or revoked by a merge works with no restart, 1 to 5 minutes after the merge (ArgoCD sync, then the mount refresh in 3 to 16 s); a revoked token then got a 401. Four merges | [ADR 0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md), [demo #218](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/218) |
 | Least-privilege database role | The app role can write one table only, and only inside an explicit read-write transaction; a CI step tries the permissions on a real Postgres (26 checks) | [demo #207](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/issues/207), [#33](https://github.com/Sandeep-RN/oncall-assistant/issues/33) |
@@ -156,6 +157,11 @@ How to quote these honestly:
   below its 90% target". Never "89% accuracy", never "89% of answers are
   correct", and never drop "below its 90% target". The 89% belongs to the
   pinned corpus: never present it as the score of today's live index.
+- **26 of 28 is not a top-5 score** and does not meet the customer brief's
+  "top 5" target. Quote it only as: "26 of 28 had the right passage among those
+  given to the model (top 5 plus up to 3 from the same document), up from 25, on
+  a first AI-drafted set, with a rule designed after seeing the miss it fixed".
+  Never "93% accuracy" or "93% top-5".
 - **Document and passage counts are the pinned corpus's.** Say "pinned", or use
   the dated head counts. Never present 50 and 297 as the size of the live
   index.
@@ -164,17 +170,15 @@ How to quote these honestly:
 - **Keep the memory numbers apart.** There are two different "247 MiB"
   figures. (1) Index Job, x86 container test on a laptop (ADR 0001, #19):
   435 MiB before the batching fix (OOM-killed at 384Mi), 247 MiB after.
-  (2) App pod, arm64 node, one run (demo #196): 247 MiB working set. On the
-  node the index Job's working set was 271 MiB. Always name the pod and the
-  setup next to the number. The node figures belong to demo #196, which is
-  still open; say "measured once on the node", not "verified". Do not write
-  "cut memory from 435 to 271 MiB".
-- **ADR 0025 hosting is designed, not verified.** Say "designed to run inside
-  a hard 1 GiB cap"; do not claim it is proven until demo #196 closes. The
-  single checks posted on demo #196 on 2026-11-22 may be quoted one at a
-  time, each as what it is, for example "the quota refused an over-cap pod on
-  a server-side dry run" or "all four pods run at a negative priority". Never
-  add them up into "ADR 0025 verified" or "the cap is proven".
+  (2) App pod, arm64 node, first index run (demo #196, 2026-11-22): 247 MiB
+  working set; the index Job's was 271 MiB in that run. The 7-day peaks are
+  higher (app 257.6, index Job 306.4). Always name the pod, the setup and the
+  period next to the number. Do not write "cut memory from 435 to 271 MiB".
+- **ADR 0025 may be called verified, for what demo #196 checked:** the priority
+  class and QoS, a quota refusal on a server-side dry run, memory within each
+  budget line, and the link shortener's SLO unaffected for 7 days. Never say it
+  was load-tested or proven under node memory pressure: neither was tried, and
+  nearly all traffic in those 7 days was the in-cluster probe.
 - **Image size is not quoted.** Leave it out of the brief and everything
   written from it.
 - **Trivy scans the amd64 build.** CI scans a local amd64 image before anything
@@ -195,9 +199,10 @@ How to quote these honestly:
 | One plain OpenAI-compatible call, explicit timeouts, no retries | A retry breaks the 8 s latency target and a 429 means wait | [0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md) |
 | Capacity limits answer 200 with a labelled saved answer; faults stay 503 | If every failure fell back to a saved answer, the availability target could never burn | [0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md) |
 | Saved answers matched by exact text, never by similarity | A wrong saved answer shown with confidence is worse than none | [0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md) |
+| When at least 4 of the top 5 passages share a document, send up to 3 more of its sections | The section with the answer can rank just outside the top 5; sending 10 scored higher at about 1.9 times the prompt | [0004](docs/adr/0004-same-document-expansion-of-retrieved-passages.md) |
 | A daily token budget in Postgres: one writable table, read-only default kept on | It must survive restarts; widening the role by one table keeps the lock on the index | [0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md) |
 | Demo tokens stored only as SHA-256 hashes, one file per token | Add or revoke by a merge, with no restart and no re-sealing of other tokens | [0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md) |
-| A second tenant on the node inside a hard cap, guardrails owned by the platform | There is no second free VM; the cap, not priority, protects the live site. Designed; verification is demo #196 | [platform 0025](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/blob/main/docs/adr/0025-second-application-on-the-node-inside-a-hard-cap.md) |
+| A second tenant on the node inside a hard cap, guardrails owned by the platform | There is no second free VM; the cap, not priority, protects the live site. Checked in demo #196 | [platform 0025](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/blob/main/docs/adr/0025-second-application-on-the-node-inside-a-hard-cap.md) |
 
 All app ADRs: [docs/adr/README.md](docs/adr/README.md).
 
@@ -219,6 +224,7 @@ Each one happened. The `post-idea` issue has the detail.
 | CI was green and had never been allowed to push ([#32](https://github.com/Sandeep-RN/oncall-assistant/issues/32)) | The token was read-only; checkout passed because the repo is public | Contents and Pull requests set to write; the re-run opened the bump |
 | An answer named a file with invisible hyphens ([#39](https://github.com/Sandeep-RN/oncall-assistant/issues/39)) | The model wrote non-breaking hyphens | Lookalike characters are replaced; a test checks the shipped file |
 | Answers with valid citations still made unsupported claims ([#40](https://github.com/Sandeep-RN/oncall-assistant/issues/40)) | A citation check proves a citation exists, not that it supports the claim | A person reads each saved answer beside its passages |
+| The page's own example question got a cited but wrong answer ([#74](https://github.com/Sandeep-RN/oncall-assistant/issues/74)) | The section with the first step ranked 10th to 11th; the model got 5 | Same-document expansion (ADR 0004); checked live once on 2026-11-28 |
 | A public API console nobody wrote ([#49](https://github.com/Sandeep-RN/oncall-assistant/issues/49)) | The framework's default `/docs`, outside the page's security policy | Off unless an environment variable is set to `1` |
 
 Design decisions logged as post ideas, not bugs: the availability split
@@ -243,8 +249,7 @@ Do not claim any of these.
   events) behind the token, and the NetworkPolicy that limits egress.
 - **M4 Reliability and handover:** logs, a handover runbook, a demo video, a
   write-up.
-- **Verification of the hosting design** (ADR 0025): demo #196 is open; its
-  7-day item (the link shortener's SLO unaffected) is due about 2026-11-29.
+- **Load and memory-pressure testing** of the shared node.
 - **Answer quality.** Not measured beyond a five-question smoke check.
 - **High availability.** One replica on one node; each deploy is a short gap.
 - **Backups of the index.** The database is a cache rebuilt from public docs,
@@ -288,7 +293,7 @@ Pick three to five. Do not merge two bullets into one bigger claim.
 
 ```yaml
 title: "On-call Assistant: Cited Answers over Runbooks (RAG)"
-description: "A personal project: an assistant that answers on-call questions from a real platform's runbooks and decision records with cited answers or 'I don't know', designed to run on that platform's free Kubernetes node inside a hard 1 GiB cap, delivered by GitOps."
+description: "A personal project: an assistant that answers on-call questions from a real platform's runbooks and decision records with cited answers or 'I don't know', running on that platform's free Kubernetes node inside a hard 1 GiB cap, delivered by GitOps."
 tags: ["RAG", "Python", "FastAPI", "pgvector", "ONNX Runtime", "LLM", "Kubernetes", "ArgoCD", "GitHub Actions"]
 status: "in progress"   # M1 done 2026-11-23; M2 to M4 open
 date: "2026-11"
@@ -301,7 +306,7 @@ live: "https://ask.sandeeprn.in"
 **Two sentences.** I built an on-call assistant that answers questions about
 my Kubernetes platform's runbooks and decision records, citing the exact
 section or saying "I don't know". It runs for free on that platform's own
-node, is designed to stay inside a hard memory cap, and ships through the same
+node, stays inside a hard memory cap, and ships through the same
 GitOps pipeline as the platform's service.
 
 **Profile line.** On-call RAG assistant: cited answers or "I don't know" over
@@ -310,11 +315,11 @@ real runbooks, on a free k3s node via ArgoCD. Live at ask.sandeeprn.in.
 **Project description (about 100 words).** A personal project, set up as a
 mock customer engagement with my own platform team as the customer. The
 assistant answers on-call questions from the public docs of my Kubernetes
-platform. A local embedding model on ONNX Runtime and pgvector find the top
-five passages, gpt-oss-120b on Groq's free tier writes a short answer, and the
+platform. A local embedding model on ONNX Runtime and pgvector find the closest
+passages, gpt-oss-120b on Groq's free tier writes a short answer, and the
 app turns any answer without a valid citation into "I don't know". It ships
 through a Trivy gate, GHCR and a tag-bump pull request to ArgoCD, and shares one
-free node with a live site, designed to stay inside a 1 GiB cap. The answer eval
+free node with a live site, inside a 1 GiB cap. The answer eval
 and SLOs are the next milestone.
 
 ### Diagram in plain ASCII
@@ -322,7 +327,7 @@ and SLOs are the next milestone.
 ```
   Visitor --HTTPS--> Traefik (rate limit) --> app (FastAPI, ONNX embeddings)
                                                  |            |
-                                     top 5 passages        one call
+                                     top 5 (+ up to 3)     one call
                                                  v            v
                                   Postgres + pgvector     Groq free tier
                                   (index, token ledger)   (gpt-oss-120b)
@@ -352,7 +357,6 @@ Update this file, then everything written from it, when these close:
 
 | When | Change |
 |---|---|
-| Demo #196 closes (7-day item, about 2026-11-29) | "Facts" Hosting and "Decisions": ADR 0025 may be called verified, with the results posted there. Remove its line from "Not done" and the "designed, not verified" quoting rule, and review the "designed to" wording in "Summary" and "Ready to use" |
 | M2 Evals and SLOs closes (target 2026-12-23; GitHub shows 12-22) | "Results": the grown eval set's retrieval score and the answer eval; the 7-day availability and latency figures as measured. Rewrite the 89% quoting rule for the new set. A bullet for the CI eval gate, SLOs and alerts may be added. Remove M2 from "Not done" |
 | [M3 Agent](https://github.com/Sandeep-RN/oncall-assistant/milestone/3) closes (target 2027-01-06) | "Facts" and a bullet for the read-only live-state tools and the egress NetworkPolicy. Remove M3 from "Not done" |
 | [M4 Reliability and handover](https://github.com/Sandeep-RN/oncall-assistant/milestone/4) closes (about 2027-01-20) | Links to the demo video and the write-up; the portfolio card's `status` becomes `"done"` |
