@@ -7,7 +7,7 @@ uvicorn[standard]==0.54.0
 psycopg[binary]==3.3.9
 psycopg-pool==3.3.3
 # The model provider call (ADR 0002): one OpenAI-compatible request, no SDK.
-httpx==0.28.1
+httpx==0.29.0
 # Embeddings (ADR 0001): ONNX Runtime has no Python 3.15 wheels yet, hence Python 3.14.
 onnxruntime==1.32.0
 tokenizers==0.23.3
