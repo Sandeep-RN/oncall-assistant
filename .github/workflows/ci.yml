@@ -247,6 +247,17 @@ jobs:
             || fail "the embedding model did not load with --network none"
           [ "$dims_offline" = "384" ] || fail "offline: expected 384 dimensions, got '${dims_offline}'"
           echo "embedding model loads with no network: ${dims_offline} dimensions"
+          # ONNX Runtime 1.32.0 ships a telemetry uploader that, by default, looks up and connects
+          # to a Microsoft host (issue #87). ORT_DISABLE_TELEMETRY=1 in the image stops it at
+          # import time. Its warning line ("Failed to persist telemetry device ID") is the visible
+          # sign that the variable is missing, so stderr (stdout is dropped) must not mention it.
+          telemetry_log="$(docker run --rm --network none --entrypoint python "scan:${GITHUB_SHA}-amd64" \
+            -c "from app.embed.model import OnnxEmbedder; OnnxEmbedder()" 2>&1 >/dev/null)" \
+            || fail "the embedder did not start for the telemetry check"
+          if printf '%s' "$telemetry_log" | grep -qi telemetry; then
+            fail "ONNX Runtime printed telemetry output (is ORT_DISABLE_TELEMETRY=1 set in the Dockerfile?): ${telemetry_log}"
+          fi
+          echo "no ONNX Runtime telemetry output at startup"
           # /ask is mounted and fails safe without a provider key or database: 503 "not_configured"
           # (no key exists in CI, and none ever goes into the image).
           code="$(curl -s -o /tmp/ask.json -w '%{http_code}' -X POST http://127.0.0.1:8080/ask \
