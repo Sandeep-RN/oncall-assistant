@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import Protocol
 
 from app.evals.questions import Question, Source
 from app.index.store import Hit
@@ -12,8 +13,19 @@ from app.index.store import Hit
 Search = Callable[[str], Sequence[Hit]]
 
 
-def is_hit(hit: Hit, sources: Sequence[Source]) -> bool:
-    """A passage is right if it comes from a listed document (and section, when one is listed)."""
+class Located(Protocol):
+    """Anything that says where it came from: a search Hit, or a Passage of the corpus."""
+
+    repo: str
+    path: str
+    heading_path: tuple[str, ...]
+
+
+def is_hit(hit: Located, sources: Sequence[Source]) -> bool:
+    """A passage is right if it comes from a listed document (and section, when one is listed).
+
+    Also used by the label check (labels.py), so "the label exists" means "the scorer can match it".
+    """
     for s in sources:
         if hit.repo != s.repo or hit.path != s.path:
             continue
