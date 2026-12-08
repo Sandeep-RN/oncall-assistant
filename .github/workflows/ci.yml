@@ -130,6 +130,12 @@ jobs:
           path: models
           key: model-${{ hashFiles('app/embed/model.py') }}
       - run: python -m app.embed.download
+      # Keep the labels true (oncall #14): every expected source of every eval question must
+      # still exist at the pinned commits. A renamed heading fails here, loudly, instead of
+      # silently turning a question into a miss. Reads the three public repos' tarballs; no
+      # database, no model, no LLM call.
+      - name: Eval labels exist at the pinned commits
+        run: python -m app.evals.labels
       # A skipped test hides a broken setup (no database, no model), so any skip fails the job.
       - name: pytest (no skips allowed)
         run: |
