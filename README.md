@@ -91,6 +91,12 @@ their `author`. Rules: a question is never edited to make it pass; it is changed
 expected source is wrong, with the reason in the pull request. Three labels were widened after the
 first run (A09, A13, A24) once the other passages were checked to hold the answer too.
 
+**Keep the labels true.** `python -m app.evals.labels` checks that every expected source (repo, path,
+heading) of every question exists in the corpus at the commits in `corpus-lock.json`, using the
+scorer's own matching rule, and exits 1 naming the question and the nearest real headings if not. CI
+runs it on every pull request, so a renamed heading fails loudly instead of silently turning a question
+into a miss. Moving the pin (`--update-lock`) is when it matters most: run it before opening that PR.
+
 **Held-out questions.** About one question in five is held out: it is kept out of the normal report
 (per-question lines, the best-score ranges a refusal threshold is chosen from, and the `--min-recall`
 gate) and scored on its own line, which gives the count and the recall but names no question. The
