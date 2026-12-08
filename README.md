@@ -15,7 +15,7 @@ evals and SLOs. The assistant is
 deployed at https://ask.sandeeprn.in through the platform's GitOps repository. Done: the corpus,
 local embeddings and the pgvector index ([ADR 0001](docs/adr/0001-local-onnx-embeddings-on-python-314.md)),
 `POST /ask` with cited answers or a refusal ([ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md)),
-the retrieval eval (39 questions, 89% right passage in the top 5), the container image on GHCR,
+the retrieval eval (current score in [Score history](#score-history)), the container image on GHCR,
 a one-file question page at `/` that shows every failure the edge or the app can send, and saved
 answers when the free model tier is at its limit, and a daily token budget with demo tokens that lift
 the public share ([ADR 0003](docs/adr/0003-saved-answers-on-capacity-limits-and-a-daily-budget.md)).
@@ -84,10 +84,17 @@ PGHOST=localhost PGPORT=5433 PGUSER=postgres PGDATABASE=postgres .venv/Scripts/p
 .venv/Scripts/python -m app.evals.holdout --write       # after adding a question: write its held_out field
 ```
 
-The set starts with 39 questions (28 answerable, 11 unanswerable) drafted by Claude from the
-documents and accepted by the owner. They are easier than real on-call questions, so a good score
-here is flattering. The set only grows: new questions, especially the owner's own, are added with
-their `author`. Rules: a question is never edited to make it pass; it is changed only when its
+The set has 100 questions (73 answerable, 27 unanswerable), by author:
+
+- **39 drafted by Claude from the documents** and accepted by the owner (the v0 set: A01 to A28,
+  U01 to U11). They were written with the answer section in view, so they are easier than real
+  on-call questions and a good score on them was flattering.
+- **19 written blind** (A29 to A42, U12 to U16): a subagent with no access to the documents wrote
+  candidates, then each was classified by searching the pinned documents.
+- **42 by the owner**, in their own words (`OA` and `OU` ids).
+
+The set only grows: new questions, especially the owner's own, are added with their `author`.
+Rules: a question is never edited to make it pass; it is changed only when its
 expected source is wrong, with the reason in the pull request. Three labels were widened after the
 first run (A09, A13, A24) once the other passages were checked to hold the answer too.
 
@@ -97,8 +104,9 @@ scorer's own matching rule, and exits 1 naming the question and the nearest real
 runs it on every pull request, so a renamed heading fails loudly instead of silently turning a question
 into a miss. Moving the pin (`--update-lock`) is when it matters most: run it before opening that PR.
 
-**Adding questions.** The target is about 100 questions, at least a third written by the owner
-(`"author": "owner"`) and a quarter to a third unanswerable. The format, how to write a good question
+**Adding questions.** The target was about 100 questions, at least a third written by the owner
+(`"author": "owner"`) and a quarter to a third unanswerable; the set reached it on 2026-12-10 (42
+by the owner, 27 unanswerable). The format, how to write a good question
 and the three commands to run are in [evals/owner-questions-template.md](evals/owner-questions-template.md).
 `python -m app.evals.validate` checks the file's format (all problems at once, with line numbers) and
 prints the progress toward that target; CI runs the same check in the test suite.
@@ -110,10 +118,11 @@ choice is a fixed rule on the question's id (`held_out_by_rule` in `app/evals/qu
 of a fixed salt and the id, modulo 5), never by hand: each row carries `"held_out": true|false` and
 the loader refuses a value that breaks the rule, so a question can neither be moved in or out to
 improve a score nor reshuffled when questions are added. `--show-held-out` names them, for the final
-run only. Two honest limits: the 39 v0 questions were all seen while the first retrieval fixes were
-made (A01, #76), so their held-out part is only as blind as the discipline from now on, and with 39
-questions the part is small (5 questions, 4 answerable: one miss moves its recall by 25 points). The
-split is meant for the questions added from now on.
+run only. The held-out part is now 13 questions (11 answerable, 2 unanswerable). Two honest limits:
+5 of the 13 (4 answerable) come from the v0 questions, which were all seen while the first retrieval
+fixes were made (A01, #76), so that part is only as blind as the discipline from now on; and with 11
+answerable questions one miss moves the held-out recall by about 9 points. The split is meant for
+the questions added after v0.
 
 This scores retrieval only, with no model calls and no cost: for each answerable question, is a
 passage from the right document and section among the passages the model would get? That is the
@@ -139,13 +148,67 @@ held-out questions out; the held-out column is their own line. Rows before that 
 | 2026-11-28 | Same-document rule, same pin ([#76](https://github.com/Sandeep-RN/oncall-assistant/pull/76), [ADR 0004](docs/adr/0004-same-document-expansion-of-retrieved-passages.md)) | `5ff5840` / `41911a5` / `4786429` | 39 (28) | top 5 + same document | 26/28 = 93% | n/a, no split yet |
 | 2026-12-08 | Held-out split added; nothing else changed | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 | 21/24 = 88% | 4/4 = 100% |
 | 2026-12-08 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 + same document | 22/24 = 92% | 4/4 = 100% |
+| 2026-12-10 | Set grows to 100 questions ([#94](https://github.com/Sandeep-RN/oncall-assistant/pull/94), [#95](https://github.com/Sandeep-RN/oncall-assistant/pull/95), [#96](https://github.com/Sandeep-RN/oncall-assistant/pull/96), [#97](https://github.com/Sandeep-RN/oncall-assistant/pull/97)); nothing else changed | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 | 39/62 = 63% | 10/11 = 91% |
+| 2026-12-10 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 + same document | 40/62 = 65% | 10/11 = 91% |
 
-Reading the last two rows: the whole set is 25/28 (top 5) and 26/28 (with the rule), the same as the
-rows above; the two misses left are A05 and A08. The held-out part is 4 answerable questions drawn
-from v0, which was seen while A01 was fixed, so it is a weak check until the owner's questions arrive
-(see [Held-out questions](#evals)). Add a row after any change to the corpus pin, the splitter, the
+Reading the last two rows: the whole set is 49/73 = 67% (top 5) and 50/73 = 68% (with the rule),
+down from 26/28 = 93% on the 39 v0 questions. No code, corpus pin, splitter, query or ranking
+changed between the rows; only the questions did. The v0 questions were written from the documents,
+so they were flattering. The 61 new ones are the owner's words (42) or were written blind (19), and
+the retrieval finds their sections less often. The figure fell because the measurement got more
+honest, not because the system got worse. The held-out part is 11 answerable questions, so one
+miss is about 9 points (see [Held-out questions](#evals)). The 22 misses of the normal report are
+broken down in [Known misses](#known-misses). Add a row after any change to the corpus pin, the splitter, the
 query or the ranking, with the numbers of `python -m app.evals` run on the pinned corpus
 (`python -m app.index --lock corpus-lock.json` first).
+
+### Known misses
+
+Measured on 2026-12-10 on the pinned corpus, with the app's rule: 22 of the 62 answerable questions
+in the normal report miss. The table says where the right section first ranks (the model is given
+the top 5, plus up to 3 more sections from the same document).
+
+| Right section's first rank | Misses |
+|---|---|
+| 6 to 8 | 6 |
+| 9 to 10 | 2 (A05 and A08, accepted below) |
+| 11 to 20 | 6 |
+| beyond 20 | 8 |
+
+Held-out: 1 miss of 11, beyond rank 10 (a count only; held-out questions are not named).
+
+**A05 and A08 are accepted as known misses** (owner, 2026-12-09), with no change to the code, the
+corpus or the labels; the written reasons are in the
+[diagnosis](https://github.com/Sandeep-RN/oncall-assistant/issues/14#issuecomment-7527602725).
+
+- **A05** (where Prometheus alerts go, and how that was set up): the question is vague, the top 5 hold
+  the "where" half (the architecture diagram), and no variant that kept the rest of the set intact
+  moved the how-to section into the top 5. The label is not wrong and is not widened to pass.
+- **A08** (what must be restored after a rebuild, and why): it competes with A15 for the same ten
+  rebuild passages, so every variant that lifted it pushed another question out. The one lever that
+  works, a larger K (9 to 10), costs 1.7 to 1.9x the passages on every answer. The cost of accepting
+  is real: a live answer gets "restore the sealing key" but not the reason.
+
+**Not fixed by a larger K.** Plain top 10 gives 48/62 = 77% at 1.82x the passages, and 14 misses
+remain. Twelve variants were tried on the whole set (a list fixed in advance), and none was adopted.
+Hybrid keyword ranking gave +6 on the normal report (46/62) but lost 3 of the 11 held-out questions,
+and its fused scores are not cosine similarities, so the best-passage score ranges a refusal threshold
+is chosen from would no longer apply.
+A re-ranker was not measured: a second model does not fit the pod's memory
+([ADR 0025](https://github.com/Sandeep-RN/oci-k8s-gitops-demo/blob/main/docs/adr/0025-second-application-on-the-node-inside-a-hard-cap.md)).
+The table of all variants is in the
+[full-set measurement](https://github.com/Sandeep-RN/oncall-assistant/issues/14#issuecomment-7529440067).
+
+**Labels are narrow.** Each answerable question names one or two sections, so a miss may have another
+passage that also answers it. A label is changed only when its expected source is wrong, with the
+reason in the pull request, never to make a question pass.
+
+Nothing was tuned on these 100 questions; the retrieval gap is proposed in
+[#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) as a follow-up for M3, to be
+measured on questions nobody has tuned against.
+
+**Not measured:** whether the answers are good (that needs a model; this scores only whether the
+right section is among the passages the model is given), and a re-ranker.
 
 ## Ask
 
