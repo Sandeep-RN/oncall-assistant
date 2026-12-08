@@ -105,7 +105,7 @@ runs it on every pull request, so a renamed heading fails loudly instead of sile
 into a miss. Moving the pin (`--update-lock`) is when it matters most: run it before opening that PR.
 
 **Adding questions.** The target was about 100 questions, at least a third written by the owner
-(`"author": "owner"`) and a quarter to a third unanswerable; the set reached it on 2026-12-10 (42
+(`"author": "owner"`) and a quarter to a third unanswerable; the set reached it on 2026-12-09 (42
 by the owner, 27 unanswerable). The format, how to write a good question
 and the three commands to run are in [evals/owner-questions-template.md](evals/owner-questions-template.md).
 `python -m app.evals.validate` checks the file's format (all problems at once, with line numbers) and
@@ -148,8 +148,8 @@ held-out questions out; the held-out column is their own line. Rows before that 
 | 2026-11-28 | Same-document rule, same pin ([#76](https://github.com/Sandeep-RN/oncall-assistant/pull/76), [ADR 0004](docs/adr/0004-same-document-expansion-of-retrieved-passages.md)) | `5ff5840` / `41911a5` / `4786429` | 39 (28) | top 5 + same document | 26/28 = 93% | n/a, no split yet |
 | 2026-12-08 | Held-out split added; nothing else changed | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 | 21/24 = 88% | 4/4 = 100% |
 | 2026-12-08 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 + same document | 22/24 = 92% | 4/4 = 100% |
-| 2026-12-10 | Set grows to 100 questions ([#94](https://github.com/Sandeep-RN/oncall-assistant/pull/94), [#95](https://github.com/Sandeep-RN/oncall-assistant/pull/95), [#96](https://github.com/Sandeep-RN/oncall-assistant/pull/96), [#97](https://github.com/Sandeep-RN/oncall-assistant/pull/97)); nothing else changed | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 | 39/62 = 63% | 10/11 = 91% |
-| 2026-12-10 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 + same document | 40/62 = 65% | 10/11 = 91% |
+| 2026-12-09 | Set grows to 100 questions ([#94](https://github.com/Sandeep-RN/oncall-assistant/pull/94), [#95](https://github.com/Sandeep-RN/oncall-assistant/pull/95), [#96](https://github.com/Sandeep-RN/oncall-assistant/pull/96), [#97](https://github.com/Sandeep-RN/oncall-assistant/pull/97)); nothing else changed | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 | 39/62 = 63% | 10/11 = 91% |
+| 2026-12-09 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 100 (73): 87 normal (62), 13 held out (11) | top 5 + same document | 40/62 = 65% | 10/11 = 91% |
 
 Reading the last two rows: the whole set is 49/73 = 67% (top 5) and 50/73 = 68% (with the rule),
 down from 26/28 = 93% on the 39 v0 questions. No code, corpus pin, splitter, query or ranking
@@ -164,7 +164,7 @@ query or the ranking, with the numbers of `python -m app.evals` run on the pinne
 
 ### Known misses
 
-Measured on 2026-12-10 on the pinned corpus, with the app's rule: 22 of the 62 answerable questions
+Measured on 2026-12-09 on the pinned corpus, with the app's rule: 22 of the 62 answerable questions
 in the normal report miss. The table says where the right section first ranks (the model is given
 the top 5, plus up to 3 more sections from the same document).
 
