@@ -203,9 +203,9 @@ The table of all variants is in the
 passage that also answers it. A label is changed only when its expected source is wrong, with the
 reason in the pull request, never to make a question pass.
 
-Nothing was tuned on these 100 questions; the retrieval gap is proposed in
-[#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) as a follow-up for M3, to be
-measured on questions nobody has tuned against.
+Nothing was tuned on these 100 questions; closing the retrieval gap is
+[#98](https://github.com/Sandeep-RN/oncall-assistant/issues/98) (M3), to be measured on questions
+nobody has tuned against.
 
 **Not measured:** whether the answers are good (that needs a model; this scores only whether the
 right section is among the passages the model is given), and a re-ranker.
