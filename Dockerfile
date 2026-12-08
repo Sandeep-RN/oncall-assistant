@@ -22,13 +22,20 @@ WORKDIR /srv
 # Pull in Debian security fixes the base image has not caught up with yet (Trivy
 # gate), as in the link shortener's image (demo #112, #187, #266). Scoped to the
 # named packages so builds stay predictable. Delete a package once Trivy passes
-# without it: retest by removing it and building. Re-tested 2026-11-26 on this
-# digest, both still needed:
-#   libzstd1  CVE-2026-124851 (HIGH), fixed in 1.5.7+dfsg-1+deb13u1
-#   zlib1g    CVE-2026-85091 (HIGH), fixed in 1:1.3.dfsg+really1.3.1-1+deb13u1
+# without it: retest by removing it and building. Needed on this digest:
+#   libzstd1   CVE-2026-124851 (HIGH), fixed in 1.5.7+dfsg-1+deb13u1 (tested 2026-11-26)
+#   zlib1g     CVE-2026-85091 (HIGH), fixed in 1:1.3.dfsg+really1.3.1-1+deb13u1 (tested 2026-11-26)
+#   libssl3t64, openssl
+#              CVE-2026-107494, CVE-2026-124709 (OpenSSL QUIC denial of service,
+#              HIGH), fixed in 3.5.10-1~deb13u1; the base has 3.5.7-1~deb13u3
+#              (found 2026-12-08). Remove both once the base image catches up.
+#              Trivy also flags openssl-provider-legacy, but openssl depends on
+#              the same version of it, so apt upgrades it without being named.
+# No version is pinned on purpose: --only-upgrade takes whatever the Debian
+# security archive offers, so the line does not go stale.
 # Runs as root, before USER, and leaves no apt lists.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 zlib1g \
+    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 zlib1g libssl3t64 openssl \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
