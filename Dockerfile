@@ -63,6 +63,12 @@ RUN python -m app.embed.download
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser
 USER 10001
 
+# ONNX Runtime 1.32.0 ships a telemetry uploader (a Microsoft OneCollector endpoint). By default it
+# resolves and connects to that host, and under a non-root user without a writable home it prints
+# "Failed to persist telemetry device ID" at import. This variable is read at import time, so it
+# stops both; the API call in app/embed/model.py runs too late for the warning (issue #87, ADR 0001).
+ENV ORT_DISABLE_TELEMETRY=1
+
 # uvicorn reads any of its options from UVICORN_* variables, so
 # `docker run -e UVICORN_PORT=8080` changes the port. A command-line flag would
 # override the variable, so none is passed.
