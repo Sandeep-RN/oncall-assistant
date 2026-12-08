@@ -70,9 +70,10 @@ class OnnxEmbedder:
         # embedder can serve concurrent requests in the app.
         self.tokenizer.no_padding()
         self.pad_id = self.tokenizer.token_to_id("[PAD]") or 0
-        # The wheel contains a telemetry provider (ADR 0001, issue #15). Opt out before the
-        # session exists. It cannot silence the "Failed to persist telemetry device ID" warning:
-        # that is printed by `import onnxruntime` itself, before any of our code runs.
+        # The wheel contains a telemetry provider (ADR 0001, issues #15 and #87). The image sets
+        # ORT_DISABLE_TELEMETRY=1, which is read at import and also silences the "Failed to
+        # persist telemetry device ID" warning. This call is the second layer for runs without
+        # that variable (a laptop, a test); by itself it comes too late for the import-time warning.
         ort.disable_telemetry_events()
         opts = ort.SessionOptions()
         # One thread: the pod has a CPU limit, and more threads only add contention.
