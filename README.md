@@ -123,6 +123,30 @@ scores the plain top 5. It also prints the best-passage score
 of every question, because a refusal threshold has to be chosen from those ranges. Needs the index
 (`python -m app.index`).
 
+### Score history
+
+One row per measurement, so the effect of every change is visible. Retrieval only: no model calls, no
+cost. Commits are the short SHAs in `corpus-lock.json` (demo / app / gitops). Recall is the share of
+answerable questions whose right passage was among those the model would be given; "top 5" is the
+plain top 5 and "top 5 + same document" adds the sections ADR 0004 adds (the app's rule, so not
+strictly a top-5 score). From 2026-12-08 the recall column is the normal report, which leaves the
+held-out questions out; the held-out column is their own line. Rows before that had no split.
+
+| Date | What changed | Corpus commits | Questions (answerable) | Retrieval | Recall | Held-out recall |
+|---|---|---|---|---|---|---|
+| 2026-11-21 | First run, set v0 ([#13](https://github.com/Sandeep-RN/oncall-assistant/pull/13)) | `2d70125` / `89f2586` / `6947c6d` | 39 (28) | top 5 | 25/28 = 89% | n/a, no split yet |
+| 2026-11-23 | Corpus pin moved ([#51](https://github.com/Sandeep-RN/oncall-assistant/pull/51)) | `5ff5840` / `41911a5` / `4786429` | 39 (28) | top 5 | 25/28 = 89% | n/a, no split yet |
+| 2026-11-28 | Same-document rule, same pin ([#76](https://github.com/Sandeep-RN/oncall-assistant/pull/76), [ADR 0004](docs/adr/0004-same-document-expansion-of-retrieved-passages.md)) | `5ff5840` / `41911a5` / `4786429` | 39 (28) | top 5 + same document | 26/28 = 93% | n/a, no split yet |
+| 2026-12-08 | Held-out split added; nothing else changed | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 | 21/24 = 88% | 4/4 = 100% |
+| 2026-12-08 | Same run, with the app's rule | `5ff5840` / `41911a5` / `4786429` | 39 (28): 35 normal (24), 5 held out (4) | top 5 + same document | 22/24 = 92% | 4/4 = 100% |
+
+Reading the last two rows: the whole set is 25/28 (top 5) and 26/28 (with the rule), the same as the
+rows above; the two misses left are A05 and A08. The held-out part is 4 answerable questions drawn
+from v0, which was seen while A01 was fixed, so it is a weak check until the owner's questions arrive
+(see [Held-out questions](#evals)). Add a row after any change to the corpus pin, the splitter, the
+query or the ranking, with the numbers of `python -m app.evals` run on the pinned corpus
+(`python -m app.index --lock corpus-lock.json` first).
+
 ## Ask
 
 `POST /ask` with `{"question": "..."}` (3 to 500 characters) answers from the top 5 passages (up to 8, ADR 0004),
