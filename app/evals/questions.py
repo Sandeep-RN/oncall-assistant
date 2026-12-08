@@ -65,7 +65,8 @@ class Question:
     held_out: bool = False
 
 
-def _parse(row: dict) -> Question:
+def parse_row(row: dict) -> Question:
+    """One row to a Question, or QuestionError. Also used by the validator (validate.py)."""
     for key in ("id", "kind", "question"):
         if key not in row:
             raise QuestionError(f"missing field {key!r}")
@@ -105,7 +106,7 @@ def load_questions(path: Path) -> list[Question]:
         if not line.strip():
             continue
         try:
-            q = _parse(json.loads(line))
+            q = parse_row(json.loads(line))
             if q.id in seen:
                 raise QuestionError(f"duplicate id {q.id!r}")
         except (json.JSONDecodeError, QuestionError, KeyError, TypeError) as e:
