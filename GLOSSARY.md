@@ -63,6 +63,10 @@ An action an agent may call, such as a search or a read of live state.
 A fixed set of questions with expected answers and sources, and the scoring of retrieval, answers and refusals against it.
 _Avoid_: test (unqualified), benchmark
 
+**Held-out question**:
+An eval question that is kept out of the normal report and the pass gate, and scored on its own line, so that changes to retrieval or prompts cannot be fitted to it. Chosen by a fixed rule on the question's id (about one in five), never by hand.
+_Avoid_: test set, validation set
+
 **Daily LLM budget**:
 The share of the provider's daily free allowance that public visitors may use; the rest is kept for demo-token holders (evals use a separate key, not this allowance). When it is spent, the assistant shows saved example answers instead of live ones.
 _Avoid_: quota (that word is the provider's limit or the OCI quota policy)

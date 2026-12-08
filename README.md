@@ -80,6 +80,8 @@ Format and validation: `app/evals/questions.py`.
 ```bash
 PGHOST=localhost PGPORT=5433 PGUSER=postgres PGDATABASE=postgres .venv/Scripts/python -m app.evals
 .venv/Scripts/python -m app.evals --min-recall 0.9      # exit 1 below the target (the M2 CI gate)
+.venv/Scripts/python -m app.evals --show-held-out       # the final run only: name the held-out questions
+.venv/Scripts/python -m app.evals.holdout --write       # after adding a question: write its held_out field
 ```
 
 The set starts with 39 questions (28 answerable, 11 unanswerable) drafted by Claude from the
@@ -88,6 +90,18 @@ here is flattering. The set only grows: new questions, especially the owner's ow
 their `author`. Rules: a question is never edited to make it pass; it is changed only when its
 expected source is wrong, with the reason in the pull request. Three labels were widened after the
 first run (A09, A13, A24) once the other passages were checked to hold the answer too.
+
+**Held-out questions.** About one question in five is held out: it is kept out of the normal report
+(per-question lines, the best-score ranges a refusal threshold is chosen from, and the `--min-recall`
+gate) and scored on its own line, which gives the count and the recall but names no question. The
+choice is a fixed rule on the question's id (`held_out_by_rule` in `app/evals/questions.py`: SHA-256
+of a fixed salt and the id, modulo 5), never by hand: each row carries `"held_out": true|false` and
+the loader refuses a value that breaks the rule, so a question can neither be moved in or out to
+improve a score nor reshuffled when questions are added. `--show-held-out` names them, for the final
+run only. Two honest limits: the 39 v0 questions were all seen while the first retrieval fixes were
+made (A01, #76), so their held-out part is only as blind as the discipline from now on, and with 39
+questions the part is small (5 questions, 4 answerable: one miss moves its recall by 25 points). The
+split is meant for the questions added from now on.
 
 This scores retrieval only, with no model calls and no cost: for each answerable question, is a
 passage from the right document and section among the passages the model would get? That is the
