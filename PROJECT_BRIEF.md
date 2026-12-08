@@ -273,8 +273,8 @@ Do not claim any of these.
   availability and 8 s latency SLOs, a dashboard and alerts. The 100-question
   set exists (see "Results"), but
   [#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) stays open
-  ("Real incidents feed it" is ongoing), and a follow-up on the retrieval gap is
-  proposed in #14, with no issue yet on 2026-12-10.
+  ("Real incidents feed it" is ongoing). Closing the retrieval gap is
+  [#98](https://github.com/Sandeep-RN/oncall-assistant/issues/98), open in M3.
 - **M3 Agent:** read-only live-state tools (alerts, application health, pod
   events) behind the token, and the NetworkPolicy that limits egress.
 - **M4 Reliability and handover:** logs, a handover runbook, a demo video, a
