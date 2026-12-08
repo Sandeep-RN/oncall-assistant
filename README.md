@@ -91,19 +91,17 @@ their `author`. Rules: a question is never edited to make it pass; it is changed
 expected source is wrong, with the reason in the pull request. Three labels were widened after the
 first run (A09, A13, A24) once the other passages were checked to hold the answer too.
 
-<<<<<<< HEAD
-**Adding questions.** The target is about 100 questions, at least a third written by the owner
-(`"author": "owner"`) and a quarter to a third unanswerable. The format, how to write a good question
-and the three commands to run are in [evals/owner-questions-template.md](evals/owner-questions-template.md).
-`python -m app.evals.validate` checks the file's format (all problems at once, with line numbers) and
-prints the progress toward that target; CI runs the same check in the test suite.
-=======
 **Keep the labels true.** `python -m app.evals.labels` checks that every expected source (repo, path,
 heading) of every question exists in the corpus at the commits in `corpus-lock.json`, using the
 scorer's own matching rule, and exits 1 naming the question and the nearest real headings if not. CI
 runs it on every pull request, so a renamed heading fails loudly instead of silently turning a question
 into a miss. Moving the pin (`--update-lock`) is when it matters most: run it before opening that PR.
->>>>>>> main
+
+**Adding questions.** The target is about 100 questions, at least a third written by the owner
+(`"author": "owner"`) and a quarter to a third unanswerable. The format, how to write a good question
+and the three commands to run are in [evals/owner-questions-template.md](evals/owner-questions-template.md).
+`python -m app.evals.validate` checks the file's format (all problems at once, with line numbers) and
+prints the progress toward that target; CI runs the same check in the test suite.
 
 **Held-out questions.** About one question in five is held out: it is kept out of the normal report
 (per-question lines, the best-score ranges a refusal threshold is chosen from, and the `--min-recall`
