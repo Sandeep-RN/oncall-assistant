@@ -91,6 +91,12 @@ their `author`. Rules: a question is never edited to make it pass; it is changed
 expected source is wrong, with the reason in the pull request. Three labels were widened after the
 first run (A09, A13, A24) once the other passages were checked to hold the answer too.
 
+**Adding questions.** The target is about 100 questions, at least a third written by the owner
+(`"author": "owner"`) and a quarter to a third unanswerable. The format, how to write a good question
+and the three commands to run are in [evals/owner-questions-template.md](evals/owner-questions-template.md).
+`python -m app.evals.validate` checks the file's format (all problems at once, with line numbers) and
+prints the progress toward that target; CI runs the same check in the test suite.
+
 **Held-out questions.** About one question in five is held out: it is kept out of the normal report
 (per-question lines, the best-score ranges a refusal threshold is chosen from, and the `--min-recall`
 gate) and scored on its own line, which gives the count and the recall but names no question. The
