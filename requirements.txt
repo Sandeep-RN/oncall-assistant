@@ -1,8 +1,8 @@
 # Runtime dependencies, exact pins (same web stack versions as the link shortener's backend).
-fastapi==0.165.0
+fastapi==0.165.2
 # Pinned directly: older Starlette releases carry HIGH CVEs that a Trivy gate fails on.
 starlette==1.10.0
-uvicorn[standard]==0.54.0
+uvicorn[standard]==0.56.0
 # Binary wheels include libpq for amd64 and arm64 (no compiler in the image).
 psycopg[binary]==3.3.9
 psycopg-pool==3.3.3
