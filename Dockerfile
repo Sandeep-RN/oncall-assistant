@@ -31,11 +31,15 @@ WORKDIR /srv
 #              (found 2026-12-08). Remove both once the base image catches up.
 #              Trivy also flags openssl-provider-legacy, but openssl depends on
 #              the same version of it, so apt upgrades it without being named.
+#   libc6, libc-bin
+#              CVE-2026-136270 (HIGH, OUTPUT_CHARSET not sanitized), fixed in
+#              2.41-12+deb13u6; the base has 2.41-12+deb13u4 (found 2026-12-10, #106).
+#              Both come from the same glibc source, so name both.
 # No version is pinned on purpose: --only-upgrade takes whatever the Debian
 # security archive offers, so the line does not go stale.
 # Runs as root, before USER, and leaves no apt lists.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 zlib1g libssl3t64 openssl \
+    && apt-get install -y --no-install-recommends --only-upgrade libzstd1 zlib1g libssl3t64 openssl libc6 libc-bin \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
