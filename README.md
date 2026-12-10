@@ -10,8 +10,9 @@ role-played by the author; its documents and its single-node k3s platform are
 real and public. The assistant is deployed onto that platform through its
 GitOps repository, inside a hard resource cap, at no infrastructure cost.
 
-**Status (2026-11-23):** milestone M1 MVP is done (2026-11-23, target was 2026-12-09); next is M2,
-evals and SLOs. The assistant is
+**Status (2026-12-10):** milestone M1 MVP closed on 2026-11-23 (target was 2026-12-09). The M2 eval
+work is done: the 100-question eval set was finished on 2026-12-09 (see [Score history](#score-history)).
+Next is M3, starting with [#98](https://github.com/Sandeep-RN/oncall-assistant/issues/98). The assistant is
 deployed at https://ask.sandeeprn.in through the platform's GitOps repository. Done: the corpus,
 local embeddings and the pgvector index ([ADR 0001](docs/adr/0001-local-onnx-embeddings-on-python-314.md)),
 `POST /ask` with cited answers or a refusal ([ADR 0002](docs/adr/0002-cite-or-refuse-one-openai-compatible-call.md)),
