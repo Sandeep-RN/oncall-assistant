@@ -1,19 +1,24 @@
 # Your questions for the eval set (template and rules)
 
-Written for the owner, who adds questions to `evals/questions.jsonl`. This is issue
+> **Status 2026-12-10:** issue #14 closed on 2026-12-09 with 100 questions (73 answerable,
+> 27 unanswerable). Counts below that say "39" describe the file when this template was written.
+> New questions now go into the fresh batch tracked in
+> [#98](https://github.com/Sandeep-RN/oncall-assistant/issues/98); the rules and format still apply.
+
+Written for the owner, who adds questions to `evals/questions.jsonl`. This was issue
 [#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14); the file is the fixed question set the
 assistant is scored on.
 
 ## Why your own questions matter
 
-The 39 questions in the file were written by Claude from the documents, so they use the documents' own
+The 39 questions in the file at the time were written by Claude from the documents, so they use the documents' own
 words and are easier than a real 3 a.m. question. A score on them is flattering. Questions in **your**
 words, written the way you would type them at 3 a.m. with an alert open, are the ones that tell the
 truth. So the target is:
 
 | What | Target |
 |---|---|
-| Questions in total | about **100** (the file has 39 now) |
+| Questions in total | about **100** (the file had 39 when this was written; 100 on 2026-12-09) |
 | Written by you (`"author": "owner"`) | **at least a third**: 34 or more of 100 |
 | Unanswerable (the documents do not cover it) | **a quarter to a third**: 25 to 33 of 100 |
 
@@ -32,7 +37,7 @@ truth. So the target is:
      searching the three repos' Markdown for the key words before you call it unanswerable. A good one
      is a plausible trap, not an absurd one ("what is the capital of France" tests nothing).
 4. **Include a few from real life.** When a real alert or a real "where is this written?" comes up, add
-   it the same day (also in #14).
+   it the same day (also in #98's batch).
 
 ## The format
 

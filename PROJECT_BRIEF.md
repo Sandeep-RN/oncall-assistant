@@ -31,7 +31,8 @@ For a person, or for an AI assistant working in another project:
    [oci-k8s-gitops-demo](https://github.com/Sandeep-RN/oci-k8s-gitops-demo),
    role-played by the author. Never describe it as work for a real customer
    or an employer, and never as production experience.
-3. **Only milestone M1 is done.** Do not claim anything from M2 (eval scores
+3. **Only milestone M1 is closed** (M2's issues are all closed, but the milestone
+   is still open). Do not claim anything from M2 (eval scores
    in CI, SLOs, a dashboard, alerts), M3 (the live-state agent) or M4 under
    any bullet until that milestone closes. They are listed in "Not done". The
    retrieval figures in "Results" are offline runs, not a CI gate.
@@ -78,10 +79,10 @@ on 2026-11-29 it had 7 closed issues and 1 open,
 set). The closed ones include docs, corpus, security and one retrieval fix
 ([#74](https://github.com/Sandeep-RN/oncall-assistant/issues/74)). Closed issues
 there do not mean an M2 result exists. On 2026-12-09 the eval set reached 100
-questions (see "Results"), and #14 was still open ("Real incidents feed it" is
-ongoing).
+questions (see "Results"), and #14 was closed the same day (2026-12-09). All of
+M2's issues are closed; the milestone itself is still open.
 [M3 Agent](https://github.com/Sandeep-RN/oncall-assistant/milestone/3) (target
-2027-01-06, no issues yet) and
+2027-01-06, one issue so far: #98, the retrieval gap) and
 [M4 Reliability and handover](https://github.com/Sandeep-RN/oncall-assistant/milestone/4)
 (about 2027-01-20; its one issue so far,
 [#59](https://github.com/Sandeep-RN/oncall-assistant/issues/59) Dependabot, is
@@ -272,8 +273,8 @@ Do not claim any of these.
   eval (are claims supported by their citations, refusal rate), the 99%
   availability and 8 s latency SLOs, a dashboard and alerts. The 100-question
   set exists (see "Results"), but
-  [#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) stays open
-  ("Real incidents feed it" is ongoing). Closing the retrieval gap is
+  [#14](https://github.com/Sandeep-RN/oncall-assistant/issues/14) closed on
+  2026-12-09; new questions go into the fresh batch in #98. Closing the retrieval gap is
   [#98](https://github.com/Sandeep-RN/oncall-assistant/issues/98), open in M3.
 - **M3 Agent:** read-only live-state tools (alerts, application health, pod
   events) behind the token, and the NetworkPolicy that limits egress.
